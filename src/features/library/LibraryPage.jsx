@@ -114,7 +114,7 @@ function LikedSongsTab({ tracks, onPlay, onUnlike }) {
     <div>
       <div className="flex items-center gap-4 mb-6">
         <div className="w-20 h-20 rounded-2xl flex items-center justify-center"
-          style={{ background: 'linear-gradient(135deg, #ec4899, #8b5cf6)' }}>
+          style={{ background: 'linear-gradient(135deg, #ff4d8d, #7c5cff)' }}>
           <HeartIcon className="h-10 w-10 text-white" />
         </div>
         <div>
@@ -125,7 +125,7 @@ function LikedSongsTab({ tracks, onPlay, onUnlike }) {
           onClick={() => onPlay(tracks[0], 0)}
           disabled={tracks.length === 0}
           className="ml-auto flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm"
-          style={{ background: 'var(--accent)', color: 'white' }}
+          style={{ background: 'var(--accent)', color: 'var(--accent-ink)' }}
         >
           <PlayIcon className="h-4 w-4" />
           Play All

@@ -88,7 +88,7 @@ class _LibraryPageState extends State<LibraryPage> {
                         height: 52,
                         decoration: BoxDecoration(
                           color: Theme.of(context).colorScheme.primary,
-                          borderRadius: BorderRadius.circular(15),
+                          borderRadius: BorderRadius.zero,
                         ),
                         child: Icon(
                           Icons.add_rounded,

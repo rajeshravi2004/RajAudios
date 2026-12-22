@@ -61,7 +61,7 @@ export function NowPlayingVideo({ onClose }) {
       id="video-stage-container"
       className="fade-in relative flex flex-col h-full w-full overflow-hidden"
       style={{
-        background: 'radial-gradient(ellipse at center top, rgba(124, 58, 237, 0.22) 0%, var(--bg-base) 75%)',
+        background: 'radial-gradient(ellipse at center top, rgba(200, 255, 46, 0.08) 0%, var(--bg-base) 75%)',
       }}
     >
       {/* Top Header Bar */}
@@ -74,7 +74,7 @@ export function NowPlayingVideo({ onClose }) {
             onClick={() => setMediaMode('audio')}
             className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
               mediaMode === 'audio'
-                ? 'bg-violet-600 text-white shadow-md shadow-violet-600/40'
+                ? 'bg-violet-600'
                 : 'text-gray-400 hover:text-white'
             }`}
           >
@@ -86,7 +86,7 @@ export function NowPlayingVideo({ onClose }) {
             onClick={() => setMediaMode('video')}
             className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
               mediaMode === 'video'
-                ? 'bg-violet-600 text-white shadow-md shadow-violet-600/40'
+                ? 'bg-violet-600'
                 : 'text-gray-400 hover:text-white'
             }`}
           >

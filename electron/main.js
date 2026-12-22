@@ -91,7 +91,7 @@ function createWindow() {
     y: windowState.y,
     minWidth: 900,
     minHeight: 600,
-    backgroundColor: '#09090f',
+    backgroundColor: '#0a0a0a',
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,

@@ -95,10 +95,10 @@ export function Sidebar({ currentView, onNavigate }) {
         <div className="flex items-center gap-2.5">
           <BrandMark size={36} />
           <div>
-            <h1 className="text-base font-bold" style={{ color: 'var(--text-primary)', lineHeight: 1.2 }}>
+            <h1 className="text-xl font-bold uppercase" style={{ color: 'var(--text-primary)', lineHeight: 1.1, letterSpacing: '-0.04em' }}>
               Rajify
             </h1>
-            <p className="text-xs" style={{ color: 'var(--text-muted)', lineHeight: 1 }}>
+            <p className="mono text-[10px]" style={{ color: 'var(--text-muted)', lineHeight: 1, marginTop: 3 }}>
               Music Discovery
             </p>
           </div>
@@ -117,7 +117,7 @@ export function Sidebar({ currentView, onNavigate }) {
         {/* Library section */}
         <div className="mb-2">
           <button
-            className="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider hover:opacity-80 transition"
+            className="mono w-full flex items-center gap-2 px-3 py-1.5 text-[10px] font-semibold hover:opacity-80 transition"
             style={{ color: 'var(--text-muted)' }}
             onClick={() => setLibraryExpanded(v => !v)}
             aria-expanded={libraryExpanded}
@@ -140,7 +140,7 @@ export function Sidebar({ currentView, onNavigate }) {
         {libraryExpanded && (
           <div className="mt-3">
             <div className="flex items-center gap-2 px-3 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+              <span className="mono text-[10px] font-semibold" style={{ color: 'var(--text-muted)' }}>
                 Playlists
               </span>
               <button

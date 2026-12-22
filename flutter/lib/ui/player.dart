@@ -40,7 +40,7 @@ class PlayerDock extends StatelessWidget {
           return Material(
             key: const ValueKey('player-surface'),
             color: expanded ? scheme.surface : scheme.surfaceContainerHigh,
-            borderRadius: BorderRadius.circular(expanded ? 0 : 18),
+            borderRadius: BorderRadius.zero,
             clipBehavior: Clip.antiAlias,
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -140,9 +140,7 @@ class PlayerDock extends StatelessWidget {
                                         ),
                                         child: Container(
                                           decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                              24,
-                                            ),
+                                            borderRadius: BorderRadius.zero,
                                             boxShadow: [
                                               BoxShadow(
                                                 color: scheme.primary

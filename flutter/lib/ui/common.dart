@@ -36,7 +36,7 @@ Future<String?> editName(
           height: 52,
           decoration: BoxDecoration(
             color: colors.primaryContainer,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.zero,
           ),
           child: Icon(Icons.queue_music_rounded, color: colors.primary),
         ),
@@ -134,7 +134,7 @@ class Artwork extends StatelessWidget {
       child: Icon(Icons.music_note_rounded, size: size / 2),
     );
     return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.zero,
       child: url.isEmpty
           ? fallback
           : Image.network(
@@ -320,7 +320,7 @@ Future<void> addTrackDialog(
                     height: 44,
                     decoration: BoxDecoration(
                       color: colors.primaryContainer,
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.zero,
                     ),
                     child: Icon(
                       Icons.playlist_add_rounded,
@@ -360,7 +360,7 @@ Future<void> addTrackDialog(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   color: colors.surfaceContainerHighest.withValues(alpha: .45),
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.zero,
                 ),
                 child: Row(
                   children: [
@@ -414,7 +414,7 @@ Future<void> addTrackDialog(
                     height: 46,
                     decoration: BoxDecoration(
                       color: colors.primary,
-                      borderRadius: BorderRadius.circular(13),
+                      borderRadius: BorderRadius.zero,
                     ),
                     child: Icon(Icons.add_rounded, color: colors.onPrimary),
                   ),
@@ -455,7 +455,7 @@ Future<void> addTrackDialog(
                         );
                         return ListTile(
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.zero,
                           ),
                           leading: Artwork(
                             list.thumbnail.isNotEmpty

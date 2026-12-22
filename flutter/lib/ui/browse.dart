@@ -156,12 +156,8 @@ class _HomePageState extends State<HomePage> {
           Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
-              gradient: const LinearGradient(
-                colors: [Color(0xff743ce0), Color(0xff352063)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
+              borderRadius: BorderRadius.zero,
+              color: const Color(0xffc8ff2e),
             ),
             child: Row(
               children: [
@@ -172,7 +168,7 @@ class _HomePageState extends State<HomePage> {
                       const Text(
                         'MADE FOR YOUR MOOD',
                         style: TextStyle(
-                          color: Color(0xffddd0ff),
+                          color: Color(0xff0a0a0a),
                           fontSize: 10,
                           letterSpacing: 1.5,
                           fontWeight: FontWeight.w700,
@@ -182,21 +178,23 @@ class _HomePageState extends State<HomePage> {
                       Text(
                         'Top music in ${regions[app.region] ?? app.region}',
                         style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 24,
+                          color: Color(0xff0a0a0a),
+                          fontSize: 28,
+                          height: 0.95,
+                          letterSpacing: -1.2,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
                       const SizedBox(height: 6),
                       const Text(
                         'A fresh soundtrack for your day.',
-                        style: TextStyle(color: Color(0xffddd0ff)),
+                        style: TextStyle(color: Color(0xff0a0a0a)),
                       ),
                       const SizedBox(height: 14),
                       FilledButton.icon(
                         style: FilledButton.styleFrom(
-                          backgroundColor: Colors.white,
-                          foregroundColor: const Color(0xff5323a4),
+                          backgroundColor: const Color(0xff0a0a0a),
+                          foregroundColor: const Color(0xffc8ff2e),
                         ),
                         onPressed: () async {
                           try {
@@ -218,7 +216,7 @@ class _HomePageState extends State<HomePage> {
                 const SizedBox(width: 12),
                 const Icon(
                   Icons.graphic_eq_rounded,
-                  color: Color(0xffb79ae8),
+                  color: Color(0xff0a0a0a),
                   size: 56,
                 ),
               ],
@@ -291,9 +289,9 @@ class _HomePageState extends State<HomePage> {
     int tab,
   ) => Material(
     color: Theme.of(context).colorScheme.surfaceContainer,
-    borderRadius: BorderRadius.circular(16),
+    borderRadius: BorderRadius.zero,
     child: InkWell(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.zero,
       onTap: () => Navigator.push(
         context,
         MaterialPageRoute<void>(
@@ -353,7 +351,7 @@ class _HomePageState extends State<HomePage> {
               return SizedBox(
                 width: 160,
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.zero,
                   onTap: () => widget.player.play(track, tracks),
                   onLongPress: () => addTrackDialog(context, widget.app, track),
                   child: Column(

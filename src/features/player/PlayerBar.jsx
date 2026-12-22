@@ -7,7 +7,7 @@
  *  Right: volume + queue toggle
  */
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useMemo } from 'react'
 import { AddToPlaylistButton } from '../library/PlaylistActions.jsx'
 import {
   PlayIcon,
@@ -27,6 +27,19 @@ import { HeartIcon as HeartSolid } from '@heroicons/react/24/solid'
 import { usePlayer } from '../../stores/playerStore.jsx'
 import { useLibrary } from '../../stores/libraryStore.jsx'
 import { formatDuration } from '../../utils/formatters.js'
+
+const WAVE_BARS = 56
+
+/** Deterministic pseudo-waveform per track id, so each song keeps its own shape. */
+function buildWave(seedStr = '') {
+  let x = 7
+  for (let i = 0; i < seedStr.length; i++) x = (x * 31 + seedStr.charCodeAt(i)) % 233280
+  return Array.from({ length: WAVE_BARS }, (_, i) => {
+    x = (x * 9301 + 49297) % 233280
+    const r = x / 233280
+    return 18 + Math.round((Math.sin(i / 3.1) * 0.5 + 0.5) * 55 * (0.45 + r * 0.55))
+  })
+}
 
 export function PlayerBar({ onToggleQueue, showQueue }) {
   const {
@@ -57,6 +70,7 @@ export function PlayerBar({ onToggleQueue, showQueue }) {
   const [imgError, setImgError] = useState(false)
 
   const isFav = currentTrack ? isFavorite(currentTrack.id) : false
+  const wave = useMemo(() => buildWave(currentTrack?.id), [currentTrack?.id])
 
   const handleProgressClick = useCallback((e) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -90,8 +104,8 @@ export function PlayerBar({ onToggleQueue, showQueue }) {
     return (
       <div className="player-bar">
         <div className="flex-1" />
-        <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-          Select a track to start listening
+        <p className="mono text-xs" style={{ color: 'var(--text-muted)' }}>
+          SELECT A TRACK TO START LISTENING
         </p>
         <div className="flex-1" />
       </div>
@@ -101,13 +115,13 @@ export function PlayerBar({ onToggleQueue, showQueue }) {
   return (
     <div className="player-bar">
       {/* ── Left: Track Info ─────────────────────────────────────────────── */}
-      <div className="flex items-center gap-3 w-[280px] flex-shrink-0 min-w-0">
+      <div className="pb-left flex items-center gap-3 w-[260px] flex-shrink-0 min-w-0">
         <div className="relative flex-shrink-0">
           {!imgError ? (
             <img
               src={currentTrack.thumbnail}
               alt={currentTrack.title}
-              className="w-14 h-14 rounded-lg object-cover"
+              className="w-14 h-14 object-cover"
               onError={() => setImgError(true)}
             />
           ) : (
@@ -142,14 +156,14 @@ export function PlayerBar({ onToggleQueue, showQueue }) {
           data-player-toggle
         >
           {isFav 
-            ? <HeartSolid className="h-5 w-5 text-pink-500" />
+            ? <HeartSolid className="h-5 w-5" style={{ color: 'var(--accent)' }} />
             : <HeartIcon className="h-5 w-5" />
           }
         </button>
       </div>
 
       {/* ── Center: Controls + Progress ──────────────────────────────────── */}
-      <div className="flex-1 flex flex-col items-center max-w-xl gap-2">
+      <div className="pb-center flex-1 flex flex-col items-center min-w-0 gap-2">
         {/* Error display */}
         {error && (
           <div className="text-xs px-3 py-1 rounded-full flex items-center gap-2"
@@ -159,74 +173,35 @@ export function PlayerBar({ onToggleQueue, showQueue }) {
           </div>
         )}
 
-        {/* Playback controls */}
-        <div className="flex items-center gap-2">
-          {/* Shuffle */}
-          <button
-            onClick={toggleShuffle}
-            className={`icon-btn ${shuffle ? 'active' : ''}`}
-            aria-label={shuffle ? 'Disable shuffle' : 'Enable shuffle'}
-            title="Shuffle"
-          >
-            <ArrowsRightLeftIcon className="h-4 w-4" />
-          </button>
+        {/* Controls + waveform scrubber */}
+        <div className="w-full flex items-center gap-3">
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <button onClick={playPrevious} className="sq-btn" aria-label="Previous track" title="Previous (P)">
+              <BackwardIcon className="h-4 w-4" />
+            </button>
+            <button
+              onClick={togglePlayPause}
+              className="sq-btn lg"
+              aria-label={isPlaying ? 'Pause' : 'Play'}
+              title="Play/Pause (Space)"
+            >
+              {isLoading ? (
+                <div className="w-4 h-4 border-2 rounded-full animate-spin"
+                  style={{ borderColor: '#0a0a0a', borderTopColor: 'transparent' }} />
+              ) : isPlaying ? (
+                <PauseIcon className="h-5 w-5" />
+              ) : (
+                <PlayIcon className="h-5 w-5 ml-0.5" />
+              )}
+            </button>
+            <button onClick={playNext} className="sq-btn" aria-label="Next track" title="Next (N)">
+              <ForwardIcon className="h-4 w-4" />
+            </button>
+          </div>
 
-          {/* Previous */}
-          <button
-            onClick={playPrevious}
-            className="icon-btn"
-            aria-label="Previous track"
-            title="Previous (P)"
-          >
-            <BackwardIcon className="h-5 w-5" />
-          </button>
-
-          {/* Play/Pause */}
-          <button
-            onClick={togglePlayPause}
-            className="flex items-center justify-center w-10 h-10 rounded-full transition-all hover:scale-105 active:scale-95"
-            style={{ background: 'var(--text-primary)' }}
-            aria-label={isPlaying ? 'Pause' : 'Play'}
-            title="Play/Pause (Space)"
-          >
-            {isLoading ? (
-              <div className="w-4 h-4 border-2 rounded-full animate-spin"
-                style={{ borderColor: '#111', borderTopColor: 'transparent' }} />
-            ) : isPlaying ? (
-              <PauseIcon className="h-5 w-5 text-black" />
-            ) : (
-              <PlayIcon className="h-5 w-5 text-black ml-0.5" />
-            )}
-          </button>
-
-          {/* Next */}
-          <button
-            onClick={playNext}
-            className="icon-btn"
-            aria-label="Next track"
-            title="Next (N)"
-          >
-            <ForwardIcon className="h-5 w-5" />
-          </button>
-
-          {/* Repeat */}
-          <button
-            onClick={toggleRepeat}
-            className={`icon-btn ${repeat !== 'off' ? 'active' : ''}`}
-            aria-label={`Repeat: ${repeat}`}
-            title={`Repeat ${repeat} (R)`}
-          >
-            {repeatIcon()}
-          </button>
-        </div>
-
-        {/* Progress bar */}
-        <div className="w-full flex items-center gap-2">
-          <span className="text-xs w-10 text-right flex-shrink-0" style={{ color: 'var(--text-muted)' }}>
-            {formatDuration(currentTime)}
-          </span>
+          <span className="time-mono w-10 text-right flex-shrink-0">{formatDuration(currentTime)}</span>
           <div
-            className="progress-bar flex-1"
+            className="wave-scrub"
             onClick={handleProgressClick}
             role="slider"
             aria-valuemin={0}
@@ -234,52 +209,55 @@ export function PlayerBar({ onToggleQueue, showQueue }) {
             aria-valuenow={Math.round(progress)}
             aria-label="Track progress"
           >
-            <div
-              className="progress-fill"
-              style={{ width: `${progress}%` }}
-            >
-              <div className="progress-thumb" />
-            </div>
+            {wave.map((h, i) => (
+              <i key={i} className={(i / WAVE_BARS) * 100 < progress ? 'p' : ''} style={{ height: `${h}%` }} />
+            ))}
           </div>
-          <span className="text-xs w-10 flex-shrink-0" style={{ color: 'var(--text-muted)' }}>
-            {formatDuration(duration)}
-          </span>
+          <span className="time-mono w-10 flex-shrink-0">{formatDuration(duration)}</span>
         </div>
       </div>
 
       {/* ── Right: Mode Switcher + Volume + Queue ─────────────────────── */}
-      <div className="flex items-center gap-2.5 w-[260px] flex-shrink-0 justify-end">
+      <div className="pb-right flex items-center gap-2 flex-shrink-0 justify-end">
         {/* Song / Video mode toggle */}
+        <div className="mode-seg" role="group" aria-label="Playback mode">
+          <button
+            className={mediaMode !== 'video' ? 'on' : ''}
+            onClick={() => mediaMode === 'video' && toggleMediaMode()}
+            title="Audio mode"
+          >Song</button>
+          <button
+            className={mediaMode === 'video' ? 'on' : ''}
+            onClick={() => mediaMode !== 'video' && toggleMediaMode()}
+            title="Video mode"
+            aria-label="Toggle Video Mode"
+          >Video</button>
+        </div>
+
         <button
-          onClick={toggleMediaMode}
-          className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all border ${
-            mediaMode === 'video'
-              ? 'bg-violet-600 border-violet-500 text-white shadow-md shadow-violet-600/40'
-              : 'bg-white/5 border-white/10 text-gray-400 hover:text-white hover:bg-white/10'
-          }`}
-          title={mediaMode === 'video' ? 'Switch to Audio Mode' : 'Switch to Video Mode'}
-          aria-label="Toggle Video Mode"
+          onClick={toggleShuffle}
+          className={`sq-btn ${shuffle ? 'active' : ''}`}
+          aria-label={shuffle ? 'Disable shuffle' : 'Enable shuffle'}
+          title="Shuffle"
         >
-          {mediaMode === 'video' ? (
-            <>
-              <VideoCameraIcon className="h-3.5 w-3.5" />
-              <span>Video</span>
-            </>
-          ) : (
-            <>
-              <MusicalNoteIcon className="h-3.5 w-3.5" />
-              <span>Song</span>
-            </>
-          )}
+          <ArrowsRightLeftIcon className="h-4 w-4" />
+        </button>
+        <button
+          onClick={toggleRepeat}
+          className={`sq-btn ${repeat !== 'off' ? 'active' : ''}`}
+          aria-label={`Repeat: ${repeat}`}
+          title={`Repeat ${repeat} (R)`}
+        >
+          {repeatIcon()}
         </button>
 
         <button
           onClick={onToggleQueue}
-          className={`icon-btn relative ${showQueue ? 'active' : ''}`}
+          className={`sq-btn ${showQueue ? 'active' : ''}`}
           aria-label="Toggle queue"
           title="Queue (Q)"
         >
-          <QueueListIcon className="h-5 w-5" />
+          <QueueListIcon className="h-4 w-4" />
         </button>
 
         <button
@@ -301,7 +279,7 @@ export function PlayerBar({ onToggleQueue, showQueue }) {
           step="0.02"
           value={volume}
           onChange={(e) => setVolume(parseFloat(e.target.value))}
-          className="w-20 flex-shrink-0"
+          className="w-16 flex-shrink-0"
           aria-label="Volume"
           style={{
             background: `linear-gradient(to right, var(--accent-bright) ${volume * 100}%, rgba(255,255,255,0.15) ${volume * 100}%)`,

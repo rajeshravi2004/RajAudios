@@ -83,7 +83,7 @@ export function TrackCard({ track, contextTracks, explanation, onPlay, size = 'm
         {/* Active indicator */}
         {isActive && (
           <div className="absolute inset-0 flex items-center justify-center"
-            style={{ background: 'rgba(9, 9, 15, 0.5)' }}>
+            style={{ background: 'rgba(10, 10, 10, 0.6)' }}>
             {isPlaying ? (
               <div className="playing-bars">
                 <div className="playing-bar" />
@@ -91,7 +91,7 @@ export function TrackCard({ track, contextTracks, explanation, onPlay, size = 'm
                 <div className="playing-bar" />
               </div>
             ) : (
-              <PlayIcon className="h-8 w-8 text-white" />
+              <PlayIcon className="h-8 w-8" style={{ color: 'var(--accent)' }} />
             )}
           </div>
         )}
@@ -99,14 +99,14 @@ export function TrackCard({ track, contextTracks, explanation, onPlay, size = 'm
         {/* Hover play button */}
         {!isActive && (
           <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-            style={{ background: 'rgba(9, 9, 15, 0.5)' }}>
+            style={{ background: 'rgba(10, 10, 10, 0.6)' }}>
             <button
               onClick={handlePlay}
-              className="w-10 h-10 rounded-full flex items-center justify-center transition-transform hover:scale-110 active:scale-95"
-              style={{ background: 'var(--accent)', boxShadow: 'var(--shadow-glow)' }}
+              className="w-10 h-10 flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
+              style={{ background: 'var(--accent)' }}
               aria-label={`Play ${track.title}`}
             >
-              <PlayIcon className="h-5 w-5 text-white ml-0.5" />
+              <PlayIcon className="h-5 w-5 ml-0.5" style={{ color: 'var(--accent-ink)' }} />
             </button>
           </div>
         )}
@@ -115,7 +115,7 @@ export function TrackCard({ track, contextTracks, explanation, onPlay, size = 'm
         <button
           onClick={handleFavorite}
           className="absolute top-2 right-2 p-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
-          style={{ background: 'rgba(9,9,15,0.7)' }}
+          style={{ background: 'rgba(10,10,10,0.8)' }}
           aria-label={isFav ? 'Unlike' : 'Like'}
         >
           {isFav ? (
@@ -130,7 +130,7 @@ export function TrackCard({ track, contextTracks, explanation, onPlay, size = 'm
 
       {/* Info */}
       <div className="min-w-0">
-        <p className="text-sm font-semibold truncate mb-0.5"
+        <p className="text-sm font-bold truncate mb-0.5"
           style={{ color: isActive ? 'var(--text-accent)' : 'var(--text-primary)' }}>
           {track.title}
         </p>
@@ -143,7 +143,7 @@ export function TrackCard({ track, contextTracks, explanation, onPlay, size = 'm
           </p>
         )}
         {track.durationSec > 0 && (
-          <p className="text-xs mt-0.5" style={{ color: 'var(--text-muted)', opacity: 0.6 }}>
+          <p className="mono text-[10px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
             {formatDuration(track.durationSec)}
           </p>
         )}
@@ -194,10 +194,10 @@ export function PlaylistCard({ playlist, onClick, size = 'md' }) {
           </div>
         )}
         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-          style={{ background: 'rgba(9, 9, 15, 0.5)' }}>
-          <div className="w-10 h-10 rounded-full flex items-center justify-center"
+          style={{ background: 'rgba(10, 10, 10, 0.6)' }}>
+          <div className="w-10 h-10 flex items-center justify-center"
             style={{ background: 'var(--accent)' }}>
-            <PlayIcon className="h-5 w-5 text-white ml-0.5" />
+            <PlayIcon className="h-5 w-5 ml-0.5" style={{ color: 'var(--accent-ink)' }} />
           </div>
         </div>
       </div>

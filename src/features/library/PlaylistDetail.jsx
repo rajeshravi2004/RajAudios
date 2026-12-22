@@ -136,7 +136,7 @@ export function PlaylistDetail({ playlist, onBack }) {
                     onClick={handlePlayAll}
                     disabled={tracks.length === 0}
                     className="flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm transition-all hover:scale-105 active:scale-95"
-                    style={{ background: 'var(--accent)', color: 'white', boxShadow: 'var(--shadow-glow)' }}
+                    style={{ background: 'var(--accent)', color: 'var(--accent-ink)' }}
                   >
                     <PlayIcon className="h-5 w-5" />
                     Play All
@@ -252,7 +252,7 @@ export function UserPlaylistDetail({ playlist, onBack }) {
               onClick={() => tracks.length > 0 && playTrack(tracks[0], tracks, 0)}
               disabled={tracks.length === 0}
               className="flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm"
-              style={{ background: 'var(--accent)', color: 'white' }}
+              style={{ background: 'var(--accent)', color: 'var(--accent-ink)' }}
             >
               <PlayIcon className="h-5 w-5" />
               Play All

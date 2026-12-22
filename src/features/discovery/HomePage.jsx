@@ -3,7 +3,7 @@
  */
 
 import { useState, useEffect, useCallback } from 'react'
-import { ChevronLeftIcon, ChevronRightIcon, LanguageIcon, ChevronDownIcon } from '@heroicons/react/24/solid'
+import { ChevronLeftIcon, ChevronRightIcon, LanguageIcon, ChevronDownIcon, PlayIcon } from '@heroicons/react/24/solid'
 import { TrackCard, PlaylistCard } from '../../components/TrackCard.jsx'
 import { SkeletonSection } from '../../components/ui/SkeletonLoader.jsx'
 import { ErrorState } from '../../components/ui/ErrorState.jsx'
@@ -83,10 +83,10 @@ export function HomePage({ onOpenPlaylist }) {
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold mb-1">Good {getGreeting()}
+            <h1 className="text-3xl font-bold mb-1 uppercase" style={{ letterSpacing: '-0.05em' }}>Good {getGreeting()}
               {user ? `, ${accountProfile.name.split(' ')[0]}` : ''}
             </h1>
-            <p style={{ color: 'var(--text-muted)' }}>
+            <p className="section-sub">
               Discover music personalized for you
             </p>
           </div>
@@ -95,7 +95,7 @@ export function HomePage({ onOpenPlaylist }) {
           <div className="relative">
             <button
               onClick={() => setShowLangDropdown(v => !v)}
-              className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all"
+              className="mono flex items-center gap-2 px-4 py-2 text-xs font-semibold transition-all"
               style={{
                 background: 'var(--bg-card)',
                 border: '1px solid var(--border-card)',
@@ -139,11 +139,35 @@ export function HomePage({ onOpenPlaylist }) {
           </div>
         </div>
 
+        {/* Hero tile — most recent track */}
+        {continueListening.length > 0 && (
+          <div className="hero-tile fade-in">
+            <div className="meta" style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <span>● Continue listening</span>
+              <span>{continueListening.length} in queue</span>
+            </div>
+            <h2 className="truncate-2">{continueListening[0].title}</h2>
+            <div className="row">
+              <p className="meta">
+                {continueListening[0].channel?.replace(/ - Topic$/, '') || 'Unknown artist'}
+                <br />{currentLang?.label}
+              </p>
+              <button
+                className="go"
+                aria-label={`Play ${continueListening[0].title}`}
+                onClick={() => handlePlayTrack(continueListening[0], continueListening)}
+              >
+                <PlayIcon className="h-7 w-7" />
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Continue Listening */}
         {continueListening.length > 0 && (
           <Section
             id="continue"
-            title="▶ Continue Listening"
+            title="Continue Listening"
             subtitle="Pick up where you left off"
             items={continueListening}
             type="tracks"
@@ -202,9 +226,9 @@ function Section({ id, title, subtitle, items, type, context, onPlayTrack, onPla
       {/* Section header */}
       <div className="flex items-end justify-between mb-4">
         <div>
-          <h2 className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>{title}</h2>
+          <h2 className="section-title">{title}</h2>
           {subtitle && (
-            <p className="text-sm mt-0.5" style={{ color: 'var(--text-muted)' }}>{subtitle}</p>
+            <p className="section-sub mt-0.5">{subtitle}</p>
           )}
         </div>
         <div className="flex gap-1">
@@ -248,7 +272,7 @@ function Section({ id, title, subtitle, items, type, context, onPlayTrack, onPla
 
 function getGreeting() {
   const h = new Date().getHours()
-  if (h < 12) return 'Morning 🌅'
-  if (h < 18) return 'Afternoon ☀️'
-  return 'Evening 🌙'
+  if (h < 12) return 'Morning'
+  if (h < 18) return 'Afternoon'
+  return 'Evening'
 }

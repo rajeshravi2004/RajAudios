@@ -49,11 +49,11 @@ export function TrendingPage() {
         {/* Header */}
         <div className="flex items-center gap-3 mb-6">
           <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-            style={{ background: 'linear-gradient(135deg, #ef4444, #f97316)' }}>
-            <FireIcon className="h-6 w-6 text-white" />
+            style={{ background: 'var(--accent)' }}>
+            <FireIcon className="h-6 w-6" style={{ color: 'var(--accent-ink)' }} />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">Trending</h1>
+            <h1 className="text-3xl font-bold uppercase" style={{ letterSpacing: '-0.05em' }}>Trending</h1>
             <p style={{ color: 'var(--text-muted)' }}>What the world is listening to</p>
           </div>
         </div>
