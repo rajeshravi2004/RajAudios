@@ -1,6 +1,6 @@
 # RajAudios / Rajify logo
 
-Generated using the built-in imagegen tool. The approved symbol combines sound waves with a play silhouette in the app's violet palette.
+Neon Grid identity (2026-12-23): acid-lime #c8ff2e square with a black play wedge cut into scan lines. Source SVG geometry lives in src/components/BrandMark.jsx; rebuild raster icons with the script below from a 512px render of it.
 
 ## Generation prompt
 
