@@ -5,7 +5,7 @@
  * Results are cached to minimize API quota usage.
  */
 
-import { getTrendingMusic } from './youtubeService.js'
+import { getTrendingMusic, searchVideos } from './youtubeService.js'
 import { filterTracks, rankTracks } from './contentFilter.js'
 import { historyStorage } from '../utils/storage.js'
 
@@ -154,6 +154,39 @@ export const getLanguageConfig = (lang) => {
   return LANGUAGE_QUERIES[lang] || DEFAULT_QUERIES(lang)
 }
 
+// ISO code + Unicode script (+ title keywords for Latin-script languages)
+const LANGUAGE_MATCHERS = {
+  tamil: { code: 'ta', script: /[\u0B80-\u0BFF]/, words: /\btamil\b|kollywood/i },
+  hindi: { code: 'hi', script: /[\u0900-\u097F]/, words: /\bhindi\b|bollywood/i },
+  english: { code: 'en', script: null, words: null },
+  telugu: { code: 'te', script: /[\u0C00-\u0C7F]/, words: /\btelugu\b|tollywood/i },
+  malayalam: { code: 'ml', script: /[\u0D00-\u0D7F]/, words: /\bmalayalam\b|mollywood/i },
+  kannada: { code: 'kn', script: /[\u0C80-\u0CFF]/, words: /\bkannada\b|sandalwood/i },
+  korean: { code: 'ko', script: /[\uAC00-\uD7AF]/, words: /\bk-?pop\b|korean/i },
+  japanese: { code: 'ja', script: /[\u3040-\u30FF\u4E00-\u9FFF]/, words: /\bj-?pop\b|japanese/i },
+  spanish: { code: 'es', script: null, words: /\bespa[ñn]ol\b|spanish|latino|latina/i },
+  bengali: { code: 'bn', script: /[\u0980-\u09FF]/, words: /\bbengali\b|bangla/i },
+  marathi: { code: 'mr', script: /[\u0900-\u097F]/, words: /\bmarathi\b/i },
+  punjabi: { code: 'pa', script: /[\u0A00-\u0A7F]/, words: /\bpunjabi\b/i },
+}
+
+const matchesLanguage = (track, lang) => {
+  const m = LANGUAGE_MATCHERS[lang]
+  if (!m) return true
+  const tag = track.language || ''
+  if (tag) return tag === m.code || tag.startsWith(`${m.code}-`)
+  const text = `${track.title} ${track.channel}`
+  if (m.script?.test(text) || m.words?.test(text)) return true
+  // English: untagged Latin-only titles with no other language's markers
+  if (lang === 'english') {
+    return !Object.entries(LANGUAGE_MATCHERS).some(([k, o]) =>
+      k !== 'english' && (o.script?.test(text) || o.words?.test(text)))
+  }
+  return false
+}
+
+export const filterByLanguage = (tracks, lang) => tracks.filter(t => matchesLanguage(t, lang))
+
 // ─── Home page sections ────────────────────────────────────────────────────────
 
 /**
@@ -168,7 +201,17 @@ export const getHomeSections = async (language = 'tamil', filterOptions = {}) =>
   // powers every shelf instead of spending four scarce search.list calls.
   const chart = await getTrendingMusic({ regionCode: region, maxResults: 50 })
   if (chart.error) return []
-  const chartTracks = filterTracks(chart.items || [], filterOptions)
+  let chartTracks = filterByLanguage(filterTracks(chart.items || [], filterOptions), language)
+
+  // Regional charts mix languages; if too few match, fetch language-specific results
+  if (chartTracks.length < 12) {
+    const searched = await searchVideos({
+      q: config.queries.trending, maxResults: 30, regionCode: region,
+    }).catch(() => ({ items: [] }))
+    const extra = filterByLanguage(filterTracks(searched.items || [], filterOptions), language)
+    const have = new Set(chartTracks.map(t => t.id))
+    chartTracks = [...chartTracks, ...extra.filter(t => !have.has(t.id))]
+  }
   const freshTracks = [...chartTracks].sort((a, b) =>
     String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''))
   )
@@ -276,7 +319,7 @@ export const getTrendingSections = async (language = 'tamil') => {
       subtitle: 'Official regional music chart',
       type: 'tracks',
       context: 'trending',
-      items: getItems(regionalTrending).slice(0, 20),
+      items: filterByLanguage(getItems(regionalTrending), language).slice(0, 20),
     },
   ].filter(s => s.items.length > 0)
 }

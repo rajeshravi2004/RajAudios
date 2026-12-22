@@ -154,6 +154,7 @@ export const normalizeVideoItem = (item, sourcePlaylistId = null) => {
     playlistId: sourcePlaylistId || item.playlistId || null,
     isLive: snippet.liveBroadcastContent === 'live' || item.isLive || false,
     embeddable: item.status?.embeddable ?? item.embeddable ?? null,
+    language: String(snippet.defaultAudioLanguage || snippet.defaultLanguage || item.language || '').toLowerCase(),
   }
 }
 
